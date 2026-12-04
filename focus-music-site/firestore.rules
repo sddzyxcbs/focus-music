@@ -2,13 +2,15 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // 用户文档：客户端只读，服务端 (Admin SDK) 可写
+    // User documents: the client may read its own document; only the
+    // server (Admin SDK) writes. Registration data lives here.
     match /users/{userId} {
       allow read: if request.auth != null && request.auth.uid == userId;
-      allow write: if false;  // 客户端永远不准直接写用户文档
+      allow write: if false;
     }
 
-    // 用户文档下的子文档（如 subscription）— 客户端只读
+    // Subcollections under a user (profile details, future settings):
+    // same read-only rule for the owner.
     match /users/{userId}/{document=**} {
       allow read: if request.auth != null && request.auth.uid == userId;
       allow write: if false;

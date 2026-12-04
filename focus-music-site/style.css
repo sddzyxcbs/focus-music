@@ -540,19 +540,6 @@ nav a:hover, nav a.active {
 }
 .btn-pay-card:hover { transform: translateY(-1px); box-shadow: 0 6px 20px var(--accent-glow); }
 
-.btn-pay-paypal {
-  background: #003087;
-  color: #fff; border: none;
-  padding: 13px 20px;
-  border-radius: 9px;
-  font-size: .95rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform var(--transition);
-  display: flex; align-items: center; justify-content: center; gap: 8px;
-}
-.btn-pay-paypal:hover { transform: translateY(-1px); background: #002669; }
-
 .secure-note { color: var(--text-muted); font-size: .75rem; margin-top: 10px; }
 
 /* Plan selector */
@@ -585,11 +572,6 @@ nav a:hover, nav a.active {
   padding: 2px 8px;
   border-radius: 20px;
 }
-
-/* PayPal form */
-.paypal-form-wrap { text-align: center; margin: 10px 0; }
-.paypal-form-wrap form { display: inline-block; }
-.paypal-form-wrap.hidden { display: none; }
 
 .login-note { color: var(--text-secondary); font-size: .82rem; margin-top: 8px; text-align: center; }
 .login-note a { color: var(--accent); text-decoration: underline; }

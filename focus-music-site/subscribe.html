@@ -6,40 +6,32 @@
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/favicon.png" />
   <link rel="manifest" href="/favicon/site.webmanifest" />
-  <title>Subscribe — FocusFlow Music</title>
-  <meta name="description" content="Subscribe to FocusFlow Music for unlimited focus music streaming. Just $19.9/year. Boost your productivity with uninterrupted ambient and lo-fi tracks." />
-  <meta name="keywords" content="focus music subscription, productivity music plan, unlimited lo-fi streaming" />
+  <title>Join Free — FocusFlow Music</title>
+  <meta name="description" content="Create a free FocusFlow Music account and listen without limits. No payment, no card — sign up with email or Google." />
+  <meta name="keywords" content="focus music, free music account, unlimited ambient streaming, productivity music" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://focusflowmusic.com/subscribe.html" />
+  <link rel="canonical" href="https://focusflowmusic.top/subscribe.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Subscribe — FocusFlow Music" />
-  <meta property="og:description" content="Unlimited focus music for $19.9/year. Less than $1.70/month." />
-  <meta property="og:url" content="https://focusflowmusic.com/subscribe.html" />
+  <meta property="og:title" content="Join Free — FocusFlow Music" />
+  <meta property="og:description" content="Free account, unlimited focus music. No payment required." />
+  <meta property="og:url" content="https://focusflowmusic.top/subscribe.html" />
 
   <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": "FocusFlow Music Annual Subscription",
-    "description": "Unlimited access to all focus music tracks for deep work and study.",
-    "offers": {
-      "@type": "Offer",
-      "price": "19.90",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    }
+    "@type": "WebPage",
+    "name": "Join FocusFlow Music",
+    "description": "Create a free account for unlimited focus music streaming.",
+    "isPartOf": { "@type": "WebSite", "name": "FocusFlow Music", "url": "https://focusflowmusic.top/" }
   }
   </script>
 
   <link rel="stylesheet" href="style.css" />
-  <!-- PayPal Subscriptions SDK (SANDBOX — for testing) -->
-  <script src="https://www.paypal.com/sdk/js?client-id=ASlGxYk4HDyZYbQeix-ZR83RijkdxjKuhiv2hDAZCp5RUjNnAD-LgM3ZfDKrKMo_yA3ayQUw6M2Wsf2A&vault=true&intent=subscription&currency=USD"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 </head>
 <body>
 
@@ -52,7 +44,7 @@
     </button>
     <nav id="main-nav" role="navigation" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="subscribe.html" class="active">Subscribe</a>
+      <a href="subscribe.html" class="active">Join</a>
       <a href="about.html">About Us</a>
     </nav>
   </div>
@@ -60,48 +52,38 @@
 
 <!-- ========== PAGE HERO ========== -->
 <section class="page-hero" aria-labelledby="sub-heading">
-  <h2 id="sub-heading">Go Unlimited</h2>
-  <p>One simple plan. Every track. Every day. Cancel anytime.</p>
+  <h2 id="sub-heading">Listen Without Limits</h2>
+  <p>Free forever. Create an account — no payment, no card, no trial.</p>
 </section>
 
 <!-- ========== MAIN ========== -->
-<main class="subscribe-container" aria-label="Subscription plan">
+<main class="subscribe-container" aria-label="Free account">
 
   <div class="plan-card">
-    <span class="plan-badge">Premium Plan</span>
+    <span class="plan-badge">Free Account</span>
 
-    <div class="plan-price" id="display-price">$19.90 <span>/ year</span></div>
-    <div class="plan-period" id="display-period">≈ $1.66 / month — billed annually</div>
+    <div class="plan-price">$0</div>
+    <div class="plan-period">Sign up in 30 seconds with email or Google</div>
 
-    <ul class="plan-features" aria-label="Plan features">
+    <ul class="plan-features" aria-label="Account benefits">
       <li>Unlimited listening — no daily cap</li>
       <li>Full library: curated focus &amp; lo-fi tracks</li>
       <li>New tracks added regularly</li>
-      <li>Ad-free, distraction-free experience</li>
+      <li>No ads, no interruptions</li>
       <li>Listen on any device, any browser</li>
     </ul>
 
-    <!-- Discount Code -->
-    <div class="pay-label">Have a discount code?</div>
-    <div class="discount-row">
-      <input
-        type="text"
-        class="discount-input"
-        id="discount-input"
-        placeholder="Enter promo code"
-        aria-label="Promo / discount code"
-        maxlength="20"
-      />
-      <button class="discount-apply-btn" onclick="applyDiscount()" aria-label="Apply discount code">Apply</button>
-    </div>
-    <div class="discount-msg" id="discount-msg" aria-live="polite"></div>
-
-    <!-- Payment -->
     <div class="pay-section">
-      <div class="pay-label">Secure checkout:</div>
-      <div id="paypal-button-container" style="min-height:40px;margin-top:10px;"></div>
-      <p class="secure-note">🔒 Secure checkout via PayPal. Your payment is encrypted and protected.</p>
-      <p class="login-note" id="login-note">Please <a href="index.html" onclick="openLoginFromSubscribe();return false;">log in</a> first to subscribe.</p>
+      <a class="discount-apply-btn" id="join-cta" href="index.html?join=1"
+         style="display:block;text-align:center;text-decoration:none;padding:12px;font-size:15px;margin-bottom:10px;">
+        Create a free account
+      </a>
+      <p class="login-note" id="login-note">
+        Already have an account? <a href="index.html?signin=1">Sign in</a>
+      </p>
+      <p class="login-note" id="member-note" style="display:none;">
+        You're signed in — <a href="index.html">back to the player</a>.
+      </p>
     </div>
   </div>
 
@@ -111,10 +93,10 @@
 <footer>
   <div class="footer-links">
     <a href="index.html">Home</a>
-    <a href="subscribe.html">Subscribe</a>
+    <a href="subscribe.html">Join</a>
     <a href="about.html">About Us</a>
   </div>
-  <p>© 2024 FocusFlow Music. All rights reserved.</p>
+  <p>© 2026 FocusFlow Music. All rights reserved.</p>
 </footer>
 
 <!-- Toast -->
@@ -133,144 +115,21 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 
-let currentUser = null;
-
+/* Swap the call to action depending on whether the visitor already has an account. */
 firebase.auth().onAuthStateChanged(user => {
-  currentUser = user;
+  const joinCta   = document.getElementById('join-cta');
   const loginNote = document.getElementById('login-note');
-  if (loginNote) {
-    loginNote.style.display = user ? 'none' : 'block';
+  const memberNote= document.getElementById('member-note');
+  if (user) {
+    if (joinCta)    joinCta.style.display    = 'none';
+    if (loginNote)  loginNote.style.display  = 'none';
+    if (memberNote) memberNote.style.display = 'block';
+  } else {
+    if (joinCta)    joinCta.style.display    = 'block';
+    if (loginNote)  loginNote.style.display  = 'block';
+    if (memberNote) memberNote.style.display = 'none';
   }
 });
-
-function openLoginFromSubscribe() {
-  // Navigate to home page where login modal is available
-  window.location.href = 'index.html?showLogin=1';
-}
-
-/* ============================================================
-   DISCOUNT CODE CONFIGURATION
-   ============================================================ */
-const DISCOUNT_CODES = [
-  { code: "FOCUS20",   type: "percent", value: 20,  label: "20% off"      },
-  { code: "WELCOME10", type: "percent", value: 10,  label: "10% off"      },
-  { code: "SAVE5",     type: "fixed",   value: 5,   label: "$5.00 off"    },
-];
-
-const BASE_PRICE = 19.90;
-let finalPrice = BASE_PRICE;
-let appliedCode = null;
-
-function applyDiscount() {
-  const raw   = document.getElementById('discount-input').value.trim().toUpperCase();
-  const msg   = document.getElementById('discount-msg');
-  const found = DISCOUNT_CODES.find(d => d.code === raw);
-
-  if (!raw) {
-    msg.className = 'discount-msg err';
-    msg.textContent = 'Please enter a promo code.';
-    return;
-  }
-
-  if (!found) {
-    msg.className = 'discount-msg err';
-    msg.textContent = '✗ Invalid code. Please check and try again.';
-    finalPrice = BASE_PRICE;
-    appliedCode = null;
-    updatePriceDisplay(finalPrice, null);
-    return;
-  }
-
-  appliedCode = found;
-  if (found.type === 'percent') {
-    finalPrice = parseFloat((BASE_PRICE * (1 - found.value / 100)).toFixed(2));
-  } else {
-    finalPrice = parseFloat(Math.max(0, BASE_PRICE - found.value).toFixed(2));
-  }
-
-  msg.className = 'discount-msg ok';
-  msg.textContent = `✓ Code applied: ${found.label}`;
-  updatePriceDisplay(finalPrice, found);
-}
-
-function updatePriceDisplay(price, code) {
-  const priceEl  = document.getElementById('display-price');
-  const periodEl = document.getElementById('display-period');
-
-  if (code) {
-    priceEl.innerHTML = `<s style="color:var(--text-muted);font-size:1.4rem">$${BASE_PRICE}</s> <span style="color:var(--green)">$${price}</span> <span>/ year</span>`;
-  } else {
-    priceEl.innerHTML = `$${price} <span>/ year</span>`;
-  }
-  periodEl.textContent = `≈ $${(price / 12).toFixed(2)} / month — billed annually`;
-}
-
-/* -------- PayPal Subscription Button Render -------- */
-const PAYPAL_PLAN_ID = 'P-9TK09819T4422273ENJZPVWI'; // SANDBOX — $0.01/yr for testing
-
-function renderPayPalButton() {
-  if (typeof paypal === 'undefined' || !paypal.Buttons) {
-    console.warn('PayPal SDK not loaded');
-    return;
-  }
-  paypal.Buttons({
-    style: {
-      shape: 'rect',
-      color: 'gold',
-      layout: 'vertical',
-      label: 'subscribe'
-    },
-    createSubscription: function(data, actions) {
-      return actions.subscription.create({
-        plan_id: PAYPAL_PLAN_ID
-      });
-    },
-    onApprove: function(data, actions) {
-      // data.subscriptionID = PayPal subscription ID
-      if (currentUser) {
-        // Call server function to verify & activate subscription
-        fetch('/subscription-verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ subscriptionID: data.subscriptionID, uid: currentUser.uid })
-        }).then(res => res.json()).then(result => {
-          if (result.ok) {
-            showToast('Subscription active! Enjoy unlimited listening.');
-          } else {
-            console.error('Subscription verify failed:', result.error);
-            showToast('Payment successful! Reload to activate.');
-          }
-        }).catch(err => {
-          console.error('Subscription verify error:', err);
-          showToast('Payment successful! Reload to activate.');
-        });
-      } else {
-        showToast('Payment successful! Please sign in to activate.');
-      }
-    },
-    onError: function(err) {
-      console.error('PayPal error:', err);
-      showToast('Payment error. Please try again.');
-    }
-  }).render('#paypal-button-container');
-}
-
-// Render button when DOM is ready
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', renderPayPalButton);
-} else {
-  renderPayPalButton();
-}
-
-/* -------- Toast -------- */
-let toastTimeout;
-function showToast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => t.classList.remove('show'), 2800);
-}
 
 /* -------- Mobile Nav -------- */
 function toggleNav() {

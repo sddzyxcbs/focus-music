@@ -1,5 +1,0 @@
-{
-  "version": 1,
-  "include": ["/*"],
-  "exclude": ["/assets/*", "/music/*", "/favicon.png", "/style.css", "/favicon/*"]
-}
