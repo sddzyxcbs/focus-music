@@ -1,0 +1,17 @@
+# FocusFlow Music
+#
+# The content-signal notice below is kept from the zone-level policy so the
+# crawler preferences stay declared alongside the actual rules.
+
+# Content signals:
+#   search    = yes  building a search index and returning short excerpts
+#   ai-input  = no   feeding pages into a generative model in real time
+#   ai-train  = no   training or fine-tuning a model
+#
+# These are express reservations of rights under Article 4 of EU Directive
+# 2019/790 on copyright in the digital single market.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://focusflowmusic.top/sitemap.xml
