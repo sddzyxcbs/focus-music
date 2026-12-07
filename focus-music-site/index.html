@@ -36,13 +36,12 @@
     <div class="header-right">
       <nav id="main-nav" role="navigation" aria-label="Main navigation">
         <a href="#" onclick="navigateTo('home')"    id="nav-home"    class="active">Home</a>
-        <a href="#" onclick="navigateTo('subscribe')" id="nav-subscribe">Join</a>
         <a href="#" onclick="navigateTo('about')"    id="nav-about"   >About Us</a>
       </nav>
       <div id="auth-ui" class="auth-ui" aria-live="polite">
-        <button id="btn-login" class="btn-login" onclick="openAuthModal()" aria-label="Sign in">
+        <button id="btn-login" class="btn-login" onclick="openAuthModal()" aria-label="Sign in or create an account">
           <img src="/favicon.png" alt="" width="14" height="14" />
-          Sign in
+          Sign in / Join
         </button>
         <div id="user-info" class="user-info hidden">
           <img id="user-avatar" class="user-avatar" src="" alt="" width="26" height="26" />
@@ -69,7 +68,7 @@
       <div class="timer-icon" aria-hidden="true">⏱️</div>
       <div class="timer-info">
         <strong>Free Daily Listening — 1 Hour</strong>
-        <p>Your daily free quota. <a href="#" onclick="navigateTo('subscribe')">Create a free account</a> for unlimited listening.</p>
+        <p>Your daily free quota. <a href="#" onclick="openAuthModal('signup');return false;">Create a free account</a> for unlimited listening.</p>
       </div>
       <div class="timer-progress-wrap">
         <div class="timer-progress" role="progressbar" aria-label="Free time remaining">
@@ -98,39 +97,6 @@
 
     <!-- Song List -->
     <ol class="song-list" id="song-list" aria-label="Track list"></ol>
-  </div>
-
-  <!-- ===== JOIN PAGE (free account — no payment) ===== -->
-  <div id="page-subscribe" style="display:none">
-    <section class="page-hero" aria-labelledby="sub-heading">
-      <h2 id="sub-heading">Listen Without Limits</h2>
-      <p>Free forever. Create an account — no payment, no card, no trial.</p>
-    </section>
-
-    <div class="subscribe-container" aria-label="Free account">
-      <div class="plan-card">
-        <span class="plan-badge">Free Account</span>
-
-        <div class="plan-price" id="display-price">$0</div>
-        <div class="plan-period" id="display-period">Sign up in 30 seconds with email or Google</div>
-
-        <ul class="plan-features" aria-label="Account benefits">
-          <li>Unlimited listening — no daily cap</li>
-          <li>Full library: curated focus &amp; lo-fi tracks</li>
-          <li>New tracks added regularly</li>
-          <li>No ads, no interruptions</li>
-          <li>Listen on any device, any browser</li>
-        </ul>
-
-        <div class="pay-section">
-          <button type="button" class="discount-apply-btn" style="width:100%;padding:12px;font-size:15px;"
-                  onclick="openAuthModal('signup')">Create a free account</button>
-          <p class="login-note" id="login-note">Already have an account?
-            <a href="#" onclick="openAuthModal('login');return false;">Sign in</a>
-          </p>
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- ===== ABOUT US PAGE ===== -->
@@ -239,7 +205,7 @@ firebase.initializeApp(firebaseConfig);
    ============================================================ */
 function navigateTo(page) {
   // Hide all pages
-  ['home','subscribe','about'].forEach(p => {
+  ['home','about'].forEach(p => {
     const el = document.getElementById('page-' + p);
     if (el) el.style.display = 'none';
   });
@@ -248,20 +214,14 @@ function navigateTo(page) {
   if (target) target.style.display = '';
 
   // Update page title
-  const titles = { home:'Home', subscribe:'Subscribe', about:'About Us' };
+  const titles = { home:'Home', about:'About Us' };
   document.title = (titles[page] || 'FocusFlow Music') + ' — FocusFlow Music';
 
   // Update nav active state
-  ['home','subscribe','about'].forEach(p => {
+  ['home','about'].forEach(p => {
     const a = document.getElementById('nav-' + p);
     if (a) a.classList.toggle('active', p === page);
   });
-
-  // On the join page, hide the sign-in hint once the visitor has an account
-  if (page === 'subscribe') {
-    const loginNote = document.getElementById('login-note');
-    if (loginNote) loginNote.style.display = currentUid ? 'none' : 'block';
-  }
 
   // Close mobile nav
   document.querySelector('.header-right').classList.remove('open');
@@ -714,8 +674,6 @@ firebase.auth().onAuthStateChanged(user => {
   // A signed-in account is what unlocks unlimited listening — there is no paid tier.
   isUnlimited = !!user;
   updateTimerUI();
-  const loginNote = document.getElementById('login-note');
-  if (loginNote) loginNote.style.display = user ? 'none' : 'block';
 });
 
 async function signInWithGoogle() {
@@ -943,7 +901,7 @@ if (!localStorage.getItem('kbHintSeen')) {
     <div class="modal-icon" id="modal-icon">⏱️</div>
     <h3 id="modal-title">Your Free Session Is Over</h3>
     <p id="modal-msg">You've used your 1-hour free listening for today.<br>Create a free account to listen without limits.</p>
-    <a href="#" id="modal-btn-primary" onclick="navigateTo('subscribe');closeModal();return false;" class="modal-btn-primary">
+    <a href="#" id="modal-btn-primary" onclick="openAuthModal('signup');closeModal();return false;" class="modal-btn-primary">
       Create a Free Account
     </a>
     <button class="modal-btn-secondary" id="modal-btn-secondary" onclick="closeModal()">Maybe later</button>
