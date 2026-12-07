@@ -642,7 +642,14 @@ function toggleNav() { document.querySelector('.header-right').classList.toggle(
 document.getElementById('volume-slider').value = globalVolume;
 loadTimer();
 
-renderSongs(SONGS);
+// The catalog is pre-rendered inside index.html so crawlers that never run
+// JavaScript still see all 122 tracks. Rebuild only if the list is empty.
+const songListEl = document.getElementById('song-list');
+if (songListEl && songListEl.children.length > 0) {
+  activeSongs = SONGS;
+} else {
+  renderSongs(SONGS);
+}
 
 // Deep links from the Join page: ?join=1 opens signup, ?signin=1 opens login.
 // This script runs before the modal markup below, so wait for the DOM.
