@@ -166,6 +166,8 @@ const SONGS = [
   { id:120, title:"Extinction Strobe", artist:"FocusFlow", duration:479, genre:"Ambient", cover:["#3e2d1e","#6b4a3a"], src:"https://cdn.focusflowmusic.top/120 - Extinction Strobe.mp3" },
   { id:121, title:"Glacial Neuron", artist:"FocusFlow", duration:238, genre:"Ambient", cover:["#30223a","#5d4470"], src:"https://cdn.focusflowmusic.top/121 - Glacial Neuron.mp3" },
   { id:122, title:"Hypothermia Band", artist:"FocusFlow", duration:292, genre:"Ambient", cover:["#2c3e50","#4a6fa5"], src:"https://cdn.focusflowmusic.top/122 - Hypothermia Band.mp3" },
+  { id:123, title:"Liquid Nitrogen Circuit", artist:"FocusFlow", duration:325, genre:"Ambient", cover:["#30223a","#5d4470"], src:"https://cdn.focusflowmusic.top/123 - Liquid Nitrogen Circuit.mp3" },
+  { id:124, title:"Oscillation at -4°", artist:"FocusFlow", duration:225, genre:"Ambient", cover:["#12303a","#2f6b78"], src:"https://cdn.focusflowmusic.top/124 - Oscillation at -4°.mp3" },
 ];
 
 const EQ_BARS = [4, 8, 6, 12, 7, 5, 10, 6, 9, 5, 8, 4, 7, 11, 5, 9, 6, 8, 4, 7, 10, 5, 8, 6, 9, 7, 5, 8, 6, 7, 5, 8, 6, 9, 6, 8, 5, 7, 9, 6, 8, 5, 7, 9, 6, 8, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4, 5, 6, 7, 8, 9, 10, 11, 12, 4];
