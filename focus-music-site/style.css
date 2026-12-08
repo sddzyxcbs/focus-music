@@ -219,33 +219,6 @@ nav a:hover, nav a.active {
 }
 
 /* ---------- Song Controls Row ---------- */
-.controls-row {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  max-width: 1200px;
-  margin: 0 auto 16px;
-  padding: 0 0 0 2px;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.controls-row .sort-wrap { display: flex; align-items: center; gap: 8px; }
-
-.controls-row label { color: var(--text-secondary); font-size: .85rem; }
-
-.sort-select {
-  background: var(--bg-card2);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: .85rem;
-  cursor: pointer;
-  outline: none;
-  transition: border-color var(--transition);
-}
-.sort-select:hover { border-color: var(--border-hover); }
 
 /* ---------- Song List ---------- */
 .song-list {
@@ -684,32 +657,6 @@ footer a:hover { color: var(--accent-light); }
 .toast.show { opacity: 1; transform: translateY(0); }
 
 /* ---------- Search Bar ---------- */
-.search-wrap {
-  flex: 1 1 200px;
-  position: relative;
-  max-width: 300px;
-}
-.search-input {
-  width: 100%;
-  background: var(--bg-card2);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 7px 14px 7px 34px;
-  border-radius: 7px;
-  font-size: .85rem;
-  outline: none;
-  transition: border-color var(--transition);
-}
-.search-input::placeholder { color: var(--text-muted); }
-.search-input:focus { border-color: var(--accent); }
-.search-icon {
-  position: absolute;
-  left: 10px; top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  font-size: .85rem;
-  pointer-events: none;
-}
 
 /* ---------- Upgrade Modal ---------- */
 .modal-overlay {
