@@ -186,18 +186,31 @@ nav a:hover, nav a.active {
 
 /* Signed-in state: the quota is irrelevant, so the bar becomes a confirmation
    instead of a meter. */
+/* Signed in: a calm confirmation, not a neon badge. The green is pulled toward
+   a patinated teal and the background drops almost to neutral, so the bar reads
+   as a quiet status line rather than an alert. */
 .free-timer-bar.is-member {
-  background: linear-gradient(90deg, #07211a, #0b3327, #07211a);
-  border-color: rgba(57,217,138,.30);
+  background: linear-gradient(90deg, #0a1a1a, #0e2422 55%, #0a1a1a);
+  border-color: rgba(140, 196, 180, .18);
 }
 .free-timer-bar.is-member .timer-icon {
-  color: var(--green); background: rgba(57,217,138,.14);
+  color: #8fc4b4;
+  background: rgba(143, 196, 180, .10);
+  box-shadow: inset 0 0 0 1px rgba(143, 196, 180, .14);
 }
 .free-timer-bar.is-member .ic-clock { display: none; }
 .free-timer-bar.is-member .ic-check { display: block; }
-.free-timer-bar.is-member .timer-info strong { color: var(--green); }
+.free-timer-bar.is-member .timer-info strong {
+  color: #a9d3c5;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+.free-timer-bar.is-member .timer-info p { color: rgba(169, 211, 197, .68); }
+.free-timer-bar.is-member .timer-progress {
+  background: rgba(143, 196, 180, .10);
+}
 .free-timer-bar.is-member .timer-progress-bar {
-  background: linear-gradient(90deg, #1f9d63, var(--green));
+  background: linear-gradient(90deg, rgba(143,196,180,.35), rgba(143,196,180,.65));
 }
 
 .timer-info { flex: 1 1 200px; }
