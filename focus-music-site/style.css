@@ -840,7 +840,7 @@ footer a:hover { color: var(--accent-light); }
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: var(--radius); padding: 10px 14px; margin: 24px 0 8px;
 }
-.uc-player audio { width: 100%; display: block; }
+.uc-player audio { width: 100%; display: block; color-scheme: dark; }
 .uc-list { list-style: none; }
 .uc-row {
   display: flex; align-items: center; gap: 12px;
