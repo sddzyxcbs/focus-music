@@ -176,7 +176,29 @@ nav a:hover, nav a.active {
   flex-wrap: wrap;
 }
 
-.timer-icon { font-size: 1.5rem; }
+.timer-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; border-radius: 10px;
+  color: var(--accent-light); background: rgba(30,143,255,.12);
+}
+.timer-icon svg { width: 19px; height: 19px; }
+.timer-icon .ic-check { display: none; }
+
+/* Signed-in state: the quota is irrelevant, so the bar becomes a confirmation
+   instead of a meter. */
+.free-timer-bar.is-member {
+  background: linear-gradient(90deg, #07211a, #0b3327, #07211a);
+  border-color: rgba(57,217,138,.30);
+}
+.free-timer-bar.is-member .timer-icon {
+  color: var(--green); background: rgba(57,217,138,.14);
+}
+.free-timer-bar.is-member .ic-clock { display: none; }
+.free-timer-bar.is-member .ic-check { display: block; }
+.free-timer-bar.is-member .timer-info strong { color: var(--green); }
+.free-timer-bar.is-member .timer-progress-bar {
+  background: linear-gradient(90deg, #1f9d63, var(--green));
+}
 
 .timer-info { flex: 1 1 200px; }
 .timer-info strong { color: var(--accent-light); font-size: .95rem; }

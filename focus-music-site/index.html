@@ -1451,14 +1451,24 @@
     </section>
 
     <!-- Free Timer Banner -->
-    <div class="free-timer-bar" role="region" aria-label="Daily free listening timer">
-      <div class="timer-icon" aria-hidden="true">⏱️</div>
-      <div class="timer-info">
+    <div class="free-timer-bar" id="quota-bar" role="region" aria-label="Listening quota">
+      <div class="timer-icon" aria-hidden="true">
+        <svg class="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+        <svg class="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="8 12.5 11 15.5 16.5 9.5"/></svg>
+      </div>
+
+      <div class="timer-info" id="quota-guest">
         <strong>Free Daily Listening — 1 Hour</strong>
         <p>Your daily free quota. <a href="#" onclick="openAuthModal('signup');return false;">Create a free account</a> for unlimited listening.</p>
       </div>
+
+      <div class="timer-info" id="quota-member" hidden>
+        <strong>Unlimited listening — you're in</strong>
+        <p>Every track, no daily cap, no interruptions. Pick a session and settle in.</p>
+      </div>
+
       <div class="timer-progress-wrap">
-        <div class="timer-progress" role="progressbar" aria-label="Free time remaining">
+        <div class="timer-progress" role="progressbar" aria-label="Listening quota">
           <div id="timer-bar" class="timer-progress-bar" style="width:100%"></div>
         </div>
       </div>

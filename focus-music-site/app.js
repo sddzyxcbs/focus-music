@@ -268,9 +268,10 @@ function updateTimerUI() {
   if (!bar) return;
   if (isUnlimited) {
     bar.style.width = '100%';
-    bar.style.background = 'var(--green)';
+    bar.style.background = ''; // .free-timer-bar.is-member owns the colour
     return;
   }
+  bar.style.background = '';
   if (timerSecondsLeft <= 0) {
     bar.style.width = '0%';
   } else {
@@ -488,6 +489,15 @@ firebase.auth().onAuthStateChanged(user => {
   // A signed-in account is what unlocks unlimited listening — there is no paid tier.
   isUnlimited = !!user;
   updateTimerUI();
+
+  // The quota meter is meaningless once signed in, so the bar becomes a
+  // confirmation instead of a countdown.
+  const quotaBar = document.getElementById('quota-bar');
+  if (quotaBar) quotaBar.classList.toggle('is-member', !!user);
+  const guestInfo = document.getElementById('quota-guest');
+  const memberInfo = document.getElementById('quota-member');
+  if (guestInfo) guestInfo.hidden = !!user;
+  if (memberInfo) memberInfo.hidden = !user;
 });
 
 async function signInWithGoogle() {
