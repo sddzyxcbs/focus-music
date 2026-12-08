@@ -829,3 +829,50 @@ footer a:hover { color: var(--accent-light); }
   .plan-price { font-size: 2.4rem; }
   .free-timer-bar { flex-direction: column; align-items: flex-start; gap: 8px; }
 }
+
+/* ---------- Use-case landing pages ---------- */
+.uc-wrap { max-width: 820px; margin: 0 auto; padding: 34px 20px 80px; }
+.uc-wrap h1 { font-size: clamp(1.55rem, 3.4vw, 2.2rem); line-height: 1.25; margin-bottom: 14px; }
+.uc-lead { color: var(--text-secondary); font-size: 1.02rem; margin-bottom: 20px; }
+.uc-body p { color: var(--text-secondary); margin-bottom: 14px; }
+.uc-player {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 10px 14px; margin: 24px 0 8px;
+}
+.uc-player audio { width: 100%; display: block; }
+.uc-list { list-style: none; }
+.uc-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 9px 12px; border-bottom: 1px solid rgba(30,143,255,.08);
+  transition: background var(--transition);
+}
+.uc-row:hover { background: var(--bg-card); }
+.uc-play {
+  flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%;
+  border: none; background: var(--accent); color: #fff;
+  font-size: .72rem; cursor: pointer; transition: transform var(--transition);
+}
+.uc-play:hover { transform: scale(1.08); }
+.uc-name { flex: 1; color: var(--text-primary); }
+.uc-dur { color: var(--text-muted); font-variant-numeric: tabular-nums; font-size: .86rem; }
+.uc-more { margin-top: 44px; border-top: 1px solid var(--border); padding-top: 22px; }
+.uc-more h2 { font-size: 1rem; margin-bottom: 14px; color: var(--text-secondary); font-weight: 600; }
+.uc-more ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.uc-more a {
+  display: inline-block; padding: 7px 14px; border-radius: 20px;
+  border: 1px solid var(--border); color: var(--text-secondary); font-size: .86rem;
+}
+.uc-more a:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+/* Home page strip linking to the use-case pages */
+.usecase-strip {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin: 4px 0 18px; align-items: center;
+}
+.usecase-strip span { color: var(--text-muted); font-size: .8rem; margin-right: 2px; }
+.usecase-strip a {
+  padding: 5px 12px; border-radius: 16px; font-size: .82rem;
+  border: 1px solid var(--border); color: var(--text-secondary);
+}
+.usecase-strip a:hover { border-color: var(--border-hover); color: var(--text-primary); }
