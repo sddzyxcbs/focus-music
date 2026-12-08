@@ -944,3 +944,33 @@ footer a:hover { color: var(--accent-light); }
 .uc-row.playing { background: rgba(30,143,255,.09); }
 .uc-row.playing .uc-name { color: #fff; }
 .uc-row.playing .uc-play { background: var(--accent-light); }
+
+/* ---------- Article page (ADHD explainer) ---------- */
+.article-wrap h2 {
+  font-size: 1.05rem; font-weight: 650; letter-spacing: .01em;
+  margin: 32px 0 10px; color: var(--text-primary);
+}
+.article-wrap .uc-body p { color: var(--text-secondary); }
+.article-links { list-style: none; display: grid; gap: 10px; }
+.article-links li {
+  padding: 12px 15px; border-radius: 11px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  transition: border-color var(--transition), background var(--transition);
+}
+.article-links li:hover { border-color: var(--border-hover); background: var(--bg-card2); }
+.article-links a { font-weight: 600; font-size: .9rem; }
+.article-links span {
+  display: block; margin-top: 3px;
+  color: var(--text-muted); font-size: .78rem;
+}
+.article-disclaimer {
+  margin-top: 38px; padding: 14px 16px;
+  border-left: 3px solid rgba(255,255,255,.14);
+  border-radius: 0 10px 10px 0;
+  background: rgba(255,255,255,.03);
+  color: var(--text-muted); font-size: .8rem; line-height: 1.65;
+}
+
+/* Small "also" line under the home cards */
+.usecase-note { margin-top: 12px; font-size: .8rem; color: var(--text-muted); }
+.usecase-note a { color: var(--accent-light); }
