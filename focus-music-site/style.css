@@ -200,7 +200,7 @@ nav a:hover, nav a.active {
 .controls-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   max-width: 1200px;
   margin: 0 auto 16px;
   padding: 0 0 0 2px;
@@ -886,22 +886,40 @@ footer a:hover { color: var(--accent-light); }
 }
 .uc-more a:hover { border-color: var(--border-hover); color: var(--text-primary); }
 
-/* Home page strip linking to the use-case pages */
-.usecase-strip {
-  display: flex; flex-wrap: wrap; gap: 8px;
-  align-items: center;
-  /* Match .controls-row and .song-list, or the strip sits at the viewport edge
-     while everything below it is centred in a 1200px column. */
-  max-width: 1200px;
-  margin: 0 auto 18px;
-  padding: 0 0 0 2px;
+/* ---------- Use-case entry cards (home) ---------- */
+.usecase-block { max-width: 1200px; margin: 6px auto 20px; padding: 0 2px; }
+.usecase-block h2 {
+  font-size: .72rem; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text-muted); font-weight: 600; margin-bottom: 10px;
 }
-.usecase-strip span { color: var(--text-muted); font-size: .8rem; margin-right: 2px; }
-.usecase-strip a {
-  padding: 5px 12px; border-radius: 16px; font-size: .82rem;
-  border: 1px solid var(--border); color: var(--text-secondary);
+.usecase-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+
+.uc-card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--bg-card);
+  color: var(--text-primary); text-decoration: none;
+  transition: transform var(--transition), border-color var(--transition),
+              background var(--transition), box-shadow var(--transition);
 }
-.usecase-strip a:hover { border-color: var(--border-hover); color: var(--text-primary); }
+.uc-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  background: var(--bg-card2);
+  box-shadow: 0 10px 24px rgba(0,0,0,.35);
+  color: var(--text-primary);
+}
+.uc-card svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--accent-light); }
+.uc-card-text { display: flex; flex-direction: column; min-width: 0; }
+.uc-card-title { font-size: .9rem; font-weight: 600; line-height: 1.25; }
+.uc-card-sub { font-size: .72rem; color: var(--text-muted); line-height: 1.35; }
+
+@media (max-width: 900px) {
+  .usecase-cards { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 480px) {
+  .usecase-cards { grid-template-columns: 1fr; }
+}
 
 /* Playing row on the use-case pages — mirrors the home list's .playing state */
 .uc-row.playing { background: rgba(30,143,255,.09); }

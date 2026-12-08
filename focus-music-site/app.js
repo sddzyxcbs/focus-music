@@ -455,7 +455,8 @@ function renderSongs(list) {
 }
 
 function getFilteredSorted() {
-  const q = document.getElementById('search-input').value.toLowerCase();
+  const input = document.getElementById('search-input');
+  const q = input ? input.value.toLowerCase() : '';
   let list = SONGS.filter(s =>
     s.title.toLowerCase().includes(q) ||
     s.artist.toLowerCase().includes(q) ||
