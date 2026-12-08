@@ -317,7 +317,7 @@ function playSong(id) {
   const song = songById(id);
   document.getElementById('p-title').textContent  = song.title;
   document.getElementById('p-artist').textContent = `${song.artist} · ${song.genre}`;
-  document.getElementById('btn-play-main').textContent = '⏸';
+  document.getElementById('btn-play-main').classList.add('is-playing');
   realAudio.src = song.src;
   realAudio.volume = globalVolume;
   realAudio.play().catch(err => {
@@ -331,7 +331,7 @@ function playSong(id) {
 
 function pausePlayer() {
   isPlaying = false;
-  document.getElementById('btn-play-main').textContent = '▶';
+  document.getElementById('btn-play-main').classList.remove('is-playing');
   realAudio.pause();
   pauseFreeTimer();
   renderSongs(getFilteredSorted());
@@ -340,7 +340,7 @@ function pausePlayer() {
 function resumePlayer() {
   if (!isUnlimited && timerSecondsLeft <= 0) { openModal('hard'); return; }
   isPlaying = true;
-  document.getElementById('btn-play-main').textContent = '⏸';
+  document.getElementById('btn-play-main').classList.add('is-playing');
   realAudio.play().catch(err => console.error('Resume failed:', err));
   startFreeTimer();
   renderSongs(getFilteredSorted());
@@ -386,7 +386,7 @@ function setVolume(v) {
   realAudio.volume = globalVolume;
   localStorage.setItem('globalVolume', globalVolume);
   const icon = document.getElementById('volume-slider').parentElement.querySelector('.vol-icon');
-  if (icon) icon.textContent = isMuted ? '🔇' : (globalVolume < 0.4 ? '🔉' : '🔊');
+  if (icon) icon.classList.toggle('is-muted', isMuted);
 }
 
 function toggleMute() {
@@ -396,11 +396,11 @@ function toggleMute() {
     prevVolume = globalVolume;
     globalVolume = 0;
     document.getElementById('volume-slider').value = 0;
-    if (icon) icon.textContent = '🔇';
+    if (icon) icon.classList.add('is-muted');
   } else {
     globalVolume = prevVolume || 0.7;
     document.getElementById('volume-slider').value = globalVolume;
-    if (icon) icon.textContent = '🔊';
+    if (icon) icon.classList.remove('is-muted');
     localStorage.setItem('globalVolume', globalVolume);
   }
   realAudio.volume = globalVolume;
@@ -415,7 +415,7 @@ function cycleLoop() {
   loopMode = (loopMode + 1) % 3;
   const btn = document.getElementById('btn-loop');
   btn.classList.toggle('active', loopMode > 0);
-  btn.textContent = LOOP_ICONS[loopMode];
+  btn.classList.toggle('is-loop-one', loopMode === 2);
   btn.title = LOOP_LABELS[loopMode];
   showToast(LOOP_LABELS[loopMode] === 'Loop off' ? '🔁 Loop off' : `${LOOP_ICONS[loopMode]} ${LOOP_LABELS[loopMode]}`);
 }

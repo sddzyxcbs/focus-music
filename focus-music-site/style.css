@@ -335,94 +335,119 @@ nav a:hover, nav a.active {
 
 /* ---------- Sticky Player Bar ---------- */
 .player-bar {
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: linear-gradient(90deg, #061020, #0b1e3a, #061020);
-  border-top: 1px solid var(--border);
-  padding: 10px 5%;
-  z-index: 999;
-  backdrop-filter: blur(12px);
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 999;
+  padding: 11px 5%;
+  background: linear-gradient(180deg, rgba(11,30,58,.94), rgba(6,16,32,.98));
+  border-top: 1px solid rgba(30,143,255,.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 -10px 28px rgba(0,0,0,.45);
 }
-
 .player-inner {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
 }
+.player-info { flex: 1 1 160px; min-width: 0; }
+.player-song-title {
+  font-weight: 600; font-size: .88rem; letter-spacing: .01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.player-song-artist { color: var(--text-muted); font-size: .72rem; margin-top: 2px; }
 
-.player-info { flex: 1 1 140px; min-width: 0; }
-.player-song-title { font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.player-song-artist { color: var(--text-secondary); font-size: .75rem; }
-
-.player-controls { display: flex; align-items: center; gap: 8px; }
+.player-controls { display: flex; align-items: center; gap: 4px; }
 
 .ctrl-btn {
-  background: none; border: none; color: var(--text-secondary);
-  cursor: pointer; font-size: 1.05rem; padding: 5px;
-  border-radius: 6px;
-  transition: color var(--transition), background var(--transition);
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: none; border-radius: 10px;
+  color: var(--text-secondary); cursor: pointer;
+  transition: color var(--transition), background var(--transition), transform var(--transition);
 }
-.ctrl-btn:hover { color: var(--accent-light); background: rgba(30,143,255,.1); }
-.ctrl-btn.active { color: var(--accent-light); }
+.ctrl-btn:hover { color: var(--text-primary); background: rgba(255,255,255,.06); }
+.ctrl-btn:active { transform: scale(.94); }
+.ctrl-btn.active { color: var(--accent-light); background: rgba(30,143,255,.12); }
+.ctrl-btn svg { width: 18px; height: 18px; display: block; }
 
 .ctrl-play-main {
-  width: 42px; height: 42px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent2), var(--accent));
-  border: none; color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 1.15rem;
-  box-shadow: 0 0 14px var(--accent-glow);
+  width: 44px; height: 44px; margin: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: none; border-radius: 50%; cursor: pointer; color: #fff;
+  background: linear-gradient(140deg, #3aa4ff, #0b5ed7);
+  box-shadow: 0 6px 18px rgba(30,143,255,.35);
   transition: transform var(--transition), box-shadow var(--transition);
 }
-.ctrl-play-main:hover { transform: scale(1.08); box-shadow: 0 0 22px var(--accent-glow); }
+.ctrl-play-main:hover { transform: scale(1.06); box-shadow: 0 8px 24px rgba(30,143,255,.5); }
+.ctrl-play-main:active { transform: scale(.97); }
+.ctrl-play-main svg { width: 20px; height: 20px; display: block; }
 
-.progress-wrap { flex: 2 1 200px; display: flex; align-items: center; gap: 10px; }
-.progress-time { color: var(--text-muted); font-size: .75rem; min-width: 36px; text-align: center; font-variant-numeric: tabular-nums; }
-.progress-slider-wrap { position: relative; flex: 1; height: 16px; display: flex; align-items: center; }
+/* Play/pause, loop-one and muted states all swap an icon rather than text. */
+.ctrl-play-main .ic-pause { display: none; }
+.ctrl-play-main.is-playing .ic-play { display: none; }
+.ctrl-play-main.is-playing .ic-pause { display: block; }
+
+.ctrl-btn .ic-loop-one { display: none; }
+.ctrl-btn.is-loop-one .ic-loop-all { display: none; }
+.ctrl-btn.is-loop-one .ic-loop-one { display: block; }
+
+.vol-icon .ic-vol-off { display: none; }
+.vol-icon.is-muted .ic-vol-on { display: none; }
+.vol-icon.is-muted .ic-vol-off { display: block; }
+.vol-icon.is-muted { color: var(--red); }
+
+.progress-wrap { flex: 2 1 220px; display: flex; align-items: center; gap: 12px; }
+.progress-time {
+  color: var(--text-muted); font-size: .72rem; min-width: 36px;
+  text-align: center; font-variant-numeric: tabular-nums;
+}
+.progress-slider-wrap { position: relative; flex: 1; height: 18px; display: flex; align-items: center; }
+.progress-slider-wrap::before {
+  content: ''; position: absolute; left: 0; right: 0;
+  height: 4px; border-radius: 2px; background: rgba(255,255,255,.10);
+}
 .progress-bar {
   position: absolute; left: 0; top: 50%; transform: translateY(-50%);
-  height: 3px; background: var(--accent-light); border-radius: 2px; pointer-events: none; z-index: 0;
+  height: 4px; border-radius: 2px; pointer-events: none; z-index: 0;
+  background: linear-gradient(90deg, var(--accent), var(--accent-light));
 }
 .progress-slider {
-  position: relative; z-index: 1;
-  -webkit-appearance: none;
-  flex: 1;
-  -webkit-appearance: none;
-  height: 3px;
-  background: rgba(255,255,255,.15);
-  border-radius: 2px;
-  outline: none;
-  cursor: pointer;
+  position: relative; z-index: 1; width: 100%;
+  -webkit-appearance: none; appearance: none;
+  height: 4px; background: transparent; border-radius: 2px;
+  outline: none; cursor: pointer;
 }
 .progress-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 12px; height: 12px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  cursor: pointer;
+  -webkit-appearance: none; width: 12px; height: 12px;
+  border-radius: 50%; background: #fff; border: 2px solid var(--accent);
+  box-shadow: 0 2px 6px rgba(0,0,0,.45);
+  opacity: 0; transition: opacity var(--transition);
+}
+.progress-slider-wrap:hover .progress-slider::-webkit-slider-thumb { opacity: 1; }
+.progress-slider::-moz-range-thumb {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent);
 }
 
-.volume-wrap { display: flex; align-items: center; gap: 8px; }
-.vol-icon { color: var(--text-muted); font-size: .9rem; cursor: pointer; }
+.volume-wrap { display: flex; align-items: center; gap: 6px; }
+.vol-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px;
+  color: var(--text-secondary); cursor: pointer;
+  transition: color var(--transition), background var(--transition);
+}
+.vol-icon:hover { color: var(--text-primary); background: rgba(255,255,255,.06); }
+.vol-icon svg { width: 17px; height: 17px; display: block; }
 .volume-slider {
-  width: 70px;
-  -webkit-appearance: none;
-  height: 3px;
-  background: rgba(255,255,255,.15);
-  border-radius: 2px;
-  outline: none;
-  cursor: pointer;
+  width: 72px; -webkit-appearance: none; appearance: none;
+  height: 4px; border-radius: 2px; background: rgba(255,255,255,.12);
+  outline: none; cursor: pointer;
 }
 .volume-slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  width: 10px; height: 10px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  cursor: pointer;
+  -webkit-appearance: none; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--text-secondary);
+  transition: background var(--transition);
+}
+.volume-slider:hover::-webkit-slider-thumb { background: #fff; }
+.volume-slider::-moz-range-thumb {
+  width: 10px; height: 10px; border-radius: 50%; background: var(--text-secondary); border: none;
 }
 
 /* ---------- Main Section Wrapper ---------- */
@@ -877,3 +902,8 @@ footer a:hover { color: var(--accent-light); }
   border: 1px solid var(--border); color: var(--text-secondary);
 }
 .usecase-strip a:hover { border-color: var(--border-hover); color: var(--text-primary); }
+
+/* Playing row on the use-case pages — mirrors the home list's .playing state */
+.uc-row.playing { background: rgba(30,143,255,.09); }
+.uc-row.playing .uc-name { color: #fff; }
+.uc-row.playing .uc-play { background: var(--accent-light); }
