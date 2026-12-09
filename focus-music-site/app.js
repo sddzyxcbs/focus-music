@@ -215,7 +215,7 @@ realAudio.addEventListener('ended', () => {
 
 realAudio.addEventListener('error', (e) => {
   console.error('Audio error:', e);
-  showToast('⚠️ Audio load failed, trying next...');
+  showToast('Audio failed to load — trying the next track');
   setTimeout(() => playNext(), 500);
 });
 
@@ -291,7 +291,6 @@ function openModal(context) {
   const btnSec   = document.getElementById('modal-btn-secondary');
   if (!modal) return;
 
-  if (iconEl)  iconEl.textContent  = '⏱️';
   if (titleEl) titleEl.textContent = 'Your Free Session Is Over';
   if (msgEl)   msgEl.innerHTML     = "You've used your 1-hour free listening for today.<br>Create a free account to listen without limits.";
   if (btnPri)  btnPri.textContent  = 'Create a Free Account';
@@ -323,7 +322,7 @@ function playSong(id) {
   realAudio.volume = globalVolume;
   realAudio.play().catch(err => {
     console.error('Play failed:', err);
-    showToast('⚠️ Playback failed - check browser autoplay settings');
+    showToast('Playback failed — check your browser autoplay settings');
   });
   document.getElementById('p-total').textContent = fmtDur(song.duration);
   startFreeTimer();
@@ -410,7 +409,6 @@ function toggleMute() {
 /* ============================================================
    LOOP & SHUFFLE
    ============================================================ */
-const LOOP_ICONS  = ['🔁','🔁','🔂'];
 const LOOP_LABELS = ['Loop off','List loop','Single loop'];
 function cycleLoop() {
   loopMode = (loopMode + 1) % 3;
@@ -418,13 +416,13 @@ function cycleLoop() {
   btn.classList.toggle('active', loopMode > 0);
   btn.classList.toggle('is-loop-one', loopMode === 2);
   btn.title = LOOP_LABELS[loopMode];
-  showToast(LOOP_LABELS[loopMode] === 'Loop off' ? '🔁 Loop off' : `${LOOP_ICONS[loopMode]} ${LOOP_LABELS[loopMode]}`);
+  showToast(LOOP_LABELS[loopMode]);
 }
 
 function toggleShuffle() {
   isShuffle = !isShuffle;
   document.getElementById('btn-shuffle').classList.toggle('active', isShuffle);
-  showToast(isShuffle ? '🔀 Shuffle on' : '🔀 Shuffle off');
+  showToast(isShuffle ? 'Shuffle on' : 'Shuffle off');
 }
 
 /* ============================================================
@@ -442,10 +440,11 @@ function renderSongs(list) {
     const [c1, c2] = song.cover;
     const eqBars = EQ_BARS.map(h => `<div class="eq-bar" style="height:${h}px"></div>`).join('');
     const li = document.createElement('li');
-    li.className = 'song-row' + (nowPlaying ? ' playing' : '');
+    li.className = 'song-row' + (nowPlaying ? ' playing' : '') +
+                   (nowPlaying && !isPlaying ? ' is-paused' : '');
     li.innerHTML = `
       <span class="song-num">${i+1}</span>
-      <div class="play-btn" onclick="playSong(${song.id})" role="button" aria-label="Play ${song.title}" tabindex="0">${nowPlaying && isPlaying ? '⏸' : '▶'}</div>
+      <div class="play-btn" onclick="playSong(${song.id})" role="button" aria-label="Play ${song.title}" tabindex="0"><svg class="ic-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 6.2v11.6a1 1 0 0 0 1.52.85l9.1-5.8a1 1 0 0 0 0-1.7l-9.1-5.8A1 1 0 0 0 9 6.2z"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="8" y="5.5" width="3.2" height="13" rx="1.1"/><rect x="12.8" y="5.5" width="3.2" height="13" rx="1.1"/></svg></div>
       <div class="song-info">
         <div class="song-title">${song.title}</div>
         <div class="song-artist">${song.artist} · ${song.genre}</div>
@@ -680,7 +679,7 @@ window.addEventListener('DOMContentLoaded', () => {
 // Show keyboard shortcuts hint once
 if (!localStorage.getItem('kbHintSeen')) {
   setTimeout(() => {
-    showToast('💡 Tip: Space=play  ← →=skip  S=shuffle  L=loop  M=mute');
+    showToast('Tip: Space = play · ← → = skip · S = shuffle · L = loop · M = mute');
     localStorage.setItem('kbHintSeen', '1');
   }, 1800);
 }
