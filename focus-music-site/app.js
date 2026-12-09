@@ -470,6 +470,68 @@ function getFilteredSorted() {
 function sortSongs()    { renderSongs(getFilteredSorted()); }
 function filterSongs()  { sortSongs(); }
 
+
+/* ============================================================
+   PLAYBACK HANDOFF
+   Navigating to a use-case page is a real document load, so the <audio>
+   element dies with this one. Save where we were and let the next page pick
+   it up; the gap becomes a blip instead of a stop.
+   ============================================================ */
+const RESUME_KEY = 'ff_resume';
+const RESUME_MAX_AGE = 30000;
+
+function saveResumeState() {
+  if (!currentSongId) return;
+  const song = songById(currentSongId);
+  if (!song) return;
+  try {
+    sessionStorage.setItem(RESUME_KEY, JSON.stringify({
+      src: song.src,
+      title: song.title,
+      time: realAudio.currentTime || 0,
+      playing: !realAudio.paused,
+      ts: Date.now()
+    }));
+  } catch (e) { /* private mode, quota — resuming is a nicety */ }
+}
+
+function restoreResumeState() {
+  let saved = null;
+  try { saved = JSON.parse(sessionStorage.getItem(RESUME_KEY) || 'null'); } catch (e) { return; }
+  if (!saved || !saved.src || Date.now() - saved.ts > RESUME_MAX_AGE) return;
+
+  const song = SONGS.find(function (s) { return s.src === saved.src; });
+  if (!song) return;
+
+  currentSongId = song.id;
+  isPlaying = false;
+  document.getElementById('p-title').textContent = song.title;
+  document.getElementById('p-artist').textContent = song.artist + ' · ' + song.genre;
+  document.getElementById('p-total').textContent = fmtDur(song.duration);
+  realAudio.src = song.src;
+  realAudio.volume = globalVolume;
+  try { realAudio.currentTime = saved.time || 0; } catch (e) { /* seek before metadata */ }
+  renderSongs(getFilteredSorted());
+
+  if (saved.playing) {
+    realAudio.play().then(function () {
+      isPlaying = true;
+      document.getElementById('btn-play-main').classList.add('is-playing');
+      startFreeTimer();
+      renderSongs(getFilteredSorted());
+    }).catch(function () {
+      // Autoplay blocked on a fresh document: the track is loaded and cued,
+      // the visitor presses play and lands where they left off.
+      isPlaying = false;
+      document.getElementById('btn-play-main').classList.remove('is-playing');
+      renderSongs(getFilteredSorted());
+    });
+  }
+}
+
+window.addEventListener('pagehide', saveResumeState);
+window.addEventListener('beforeunload', saveResumeState);
+
 /* ============================================================
    FIREBASE AUTH
    ============================================================ */
@@ -662,6 +724,7 @@ if (songListEl && songListEl.children.length > 0) {
 } else {
   renderSongs(SONGS);
 }
+restoreResumeState();
 
 // Deep links from the Join page: ?join=1 opens signup, ?signin=1 opens login.
 // This script runs before the modal markup below, so wait for the DOM.

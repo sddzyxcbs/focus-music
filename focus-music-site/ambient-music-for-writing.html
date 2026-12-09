@@ -399,6 +399,7 @@
 <audio id="real-audio" style="display:none" preload="none"></audio>
 
 <script>
+
 (function () {
   var buttons = Array.prototype.slice.call(document.querySelectorAll('.uc-play'));
   var rows    = buttons.map(function (b) { return b.closest('.uc-row'); });
@@ -415,7 +416,7 @@
   var loopBtn = document.getElementById('btn-loop');
   var shufBtn = document.getElementById('btn-shuffle');
 
-  var index = -1, loop = 0, shuffled = false, order = [];
+  var index = -1, loop = 0, shuffled = false, order = [], external = null;
 
   function fmt(t) {
     if (!isFinite(t)) return '0:00';
@@ -441,9 +442,17 @@
     if (k >= 0 && rows[k]) rows[k].classList.toggle('is-paused', !playing);
   }
 
+  function cue(time, autoplay) {
+    audio.addEventListener('loadedmetadata', function once() {
+      audio.removeEventListener('loadedmetadata', once);
+      if (time) { try { audio.currentTime = time; } catch (e) {} }
+    });
+    if (autoplay) audio.play().catch(function () { /* autoplay blocked */ });
+  }
+
   function load(k, autoplay) {
     if (k < 0 || k >= buttons.length) return;
-    index = k;
+    index = k; external = null;
     var btn = buttons[k];
     audio.src = btn.getAttribute('data-src');
     titleEl.textContent = btn.getAttribute('data-title');
@@ -452,11 +461,25 @@
     bar.style.width = '0%';
     slider.value = 0;
     markRow(k, autoplay);
-    if (autoplay) audio.play();
+    if (autoplay) audio.play().catch(function () {});
+  }
+
+  /* A track handed over from another page may not be in this page's list. */
+  function playExternal(src, title, time, autoplay) {
+    external = { src: src, title: title };
+    index = -1;
+    audio.src = src;
+    titleEl.textContent = title || 'Resuming';
+    artistEl.textContent = 'FocusFlow · Ambient';
+    curEl.textContent = '0:00';
+    bar.style.width = '0%';
+    slider.value = 0;
+    markRow(-1, false);
+    cue(time, autoplay);
   }
 
   function togglePlay() {
-    if (index < 0) {
+    if (index < 0 && !external) {
       if (!order.length) rebuildOrder();
       load(order.length ? order[0] : 0, true);
       return;
@@ -533,9 +556,38 @@
     volIcon.classList.toggle('is-muted', audio.muted);
   });
 
+  /* ---- handoff to and from the other pages ---- */
+  function saveHandoff() {
+    if (!audio.src) return;
+    try {
+      sessionStorage.setItem('ff_resume', JSON.stringify({
+        src: audio.src, title: titleEl.textContent,
+        time: audio.currentTime || 0, playing: !audio.paused, ts: Date.now()
+      }));
+    } catch (e) {}
+  }
+  window.addEventListener('pagehide', saveHandoff);
+  window.addEventListener('beforeunload', saveHandoff);
+
+  function restoreHandoff() {
+    var saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem('ff_resume') || 'null'); } catch (e) { return; }
+    if (!saved || !saved.src || Date.now() - saved.ts > 30000) return;
+    var k = -1;
+    buttons.forEach(function (b, n) { if (b.getAttribute('data-src') === saved.src) k = n; });
+    if (k >= 0) {
+      load(k, false);
+      cue(saved.time, saved.playing);
+    } else {
+      playExternal(saved.src, saved.title, saved.time, saved.playing);
+    }
+  }
+
   audio.volume = Number(volEl.value);
   rebuildOrder();
+  restoreHandoff();
 })();
+
 </script>
 </body>
 </html>
