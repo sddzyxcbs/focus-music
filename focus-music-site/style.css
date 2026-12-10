@@ -489,7 +489,7 @@ nav a:hover, nav a.active {
   background: linear-gradient(180deg, #0a1628 0%, var(--bg-dark) 100%);
   text-align: center;
 }
-.page-hero h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 8px; }
+.page-hero h1, .page-hero h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 8px; }
 .page-hero p { color: var(--text-secondary); font-size: .9rem; max-width: 500px; margin: 0 auto; }
 
 /* ---------- Subscribe Page ---------- */
