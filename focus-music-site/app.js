@@ -430,6 +430,46 @@ function toggleShuffle() {
    ============================================================ */
 let activeSongs = [...SONGS];
 
+/* Same desaturation as catalog.mute_hex, so a re-render keeps the row colours
+   identical to the pre-rendered markup. */
+function muteHex(value) {
+  var raw = String(value || '').replace('#', '');
+  if (raw.length !== 6) return '#1e8fff';
+  var r = parseInt(raw.slice(0, 2), 16) / 255;
+  var g = parseInt(raw.slice(2, 4), 16) / 255;
+  var b = parseInt(raw.slice(4, 6), 16) / 255;
+  var max = Math.max(r, g, b), min = Math.min(r, g, b);
+  var l = (max + min) / 2, h = 0, sat = 0;
+  if (max !== min) {
+    var d = max - min;
+    sat = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === r) h = ((g - b) / d + (g < b ? 6 : 0)) / 6;
+    else if (max === g) h = ((b - r) / d + 2) / 6;
+    else h = ((r - g) / d + 4) / 6;
+  }
+  sat *= 0.62;
+  l = 0.46 + (l - 0.5) * 0.18;
+  l = Math.max(0.24, Math.min(0.66, l));
+  function hue2rgb(p, q, t) {
+    if (t < 0) t += 1; if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  }
+  var r2, g2, b2;
+  if (sat === 0) { r2 = g2 = b2 = l; }
+  else {
+    var q = l < 0.5 ? l * (1 + sat) : l + sat - l * sat;
+    var pp = 2 * l - q;
+    r2 = hue2rgb(pp, q, h + 1 / 3);
+    g2 = hue2rgb(pp, q, h);
+    b2 = hue2rgb(pp, q, h - 1 / 3);
+  }
+  function hex(v) { var s = Math.round(v * 255).toString(16); return s.length === 1 ? '0' + s : s; }
+  return '#' + hex(r2) + hex(g2) + hex(b2);
+}
+
 function renderSongs(list) {
   activeSongs = list;
   const ol = document.getElementById('song-list');
@@ -440,6 +480,8 @@ function renderSongs(list) {
     const [c1, c2] = song.cover;
     const eqBars = EQ_BARS.map(h => `<div class="eq-bar" style="height:${h}px"></div>`).join('');
     const li = document.createElement('li');
+    li.style.setProperty('--c1', muteHex(song.cover[0]));
+    li.style.setProperty('--c2', muteHex(song.cover[1]));
     li.className = 'song-row' + (nowPlaying ? ' playing' : '') +
                    (nowPlaying && !isPlaying ? ' is-paused' : '');
     li.innerHTML = `

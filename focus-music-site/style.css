@@ -247,6 +247,8 @@ nav a:hover, nav a.active {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -255,6 +257,14 @@ nav a:hover, nav a.active {
   cursor: default;
 }
 .song-row:hover { border-color: var(--border-hover); background: var(--bg-card2); }
+.song-row::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  background: linear-gradient(180deg, var(--c1, #1e8fff), var(--c2, #0d6efd));
+  border-radius: var(--radius) 0 0 var(--radius);
+  opacity: .95;
+}
+.song-row:hover::before { opacity: 1; }
 .song-row.playing {
   border-color: var(--accent);
   background: linear-gradient(90deg, rgba(13,110,253,.13), rgba(30,143,255,.06));
