@@ -609,6 +609,12 @@ firebase.auth().onAuthStateChanged(user => {
   }
   // A signed-in account is what unlocks unlimited listening — there is no paid tier.
   isUnlimited = !!user;
+  // The standalone use-case pages share the quota; this flag lets them tell a
+  // member from a guest without loading the Firebase SDK.
+  try {
+    if (user) localStorage.setItem('ffMember', '1');
+    else localStorage.removeItem('ffMember');
+  } catch (e) { /* private mode */ }
   updateTimerUI();
 
   // The quota meter is meaningless once signed in, so the bar becomes a
