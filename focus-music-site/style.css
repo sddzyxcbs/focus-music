@@ -103,14 +103,23 @@ nav a:hover, nav a.active {
   display: flex; align-items: center; gap: 8px;
 }
 .btn-login {
-  display: flex; align-items: center; gap: 5px;
-  background: #fff; color: #444;
-  border: none; border-radius: 6px;
-  padding: 5px 10px; font-size: .78rem; font-weight: 500;
-  cursor: pointer; transition: background .2s, box-shadow .2s;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(30,143,255,.10);
+  color: var(--text-primary);
+  border: 1px solid rgba(30,143,255,.34);
+  border-radius: 9px;
+  padding: 7px 14px; font-size: .8rem; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: background var(--transition), border-color var(--transition),
+              color var(--transition), transform var(--transition);
 }
-.btn-login:hover { background: #f5f5f5; box-shadow: 0 1px 6px rgba(0,0,0,.15); }
+.btn-login svg { width: 15px; height: 15px; display: block; color: var(--accent-light); }
+.btn-login:hover {
+  background: rgba(30,143,255,.18);
+  border-color: var(--border-hover);
+  color: #fff;
+}
+.btn-login:active { transform: scale(.97); }
 .btn-login.hidden { display: none; }
 
 .user-info { display: flex; align-items: center; gap: 6px; }
