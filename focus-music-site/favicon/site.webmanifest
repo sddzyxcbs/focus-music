@@ -1,0 +1,13 @@
+{
+  "name": "FocusFlow Music",
+  "short_name": "FocusFlow",
+  "description": "Ambient music for deep work and study.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#080e1a",
+  "theme_color": "#080e1a",
+  "icons": [
+    { "src": "/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
