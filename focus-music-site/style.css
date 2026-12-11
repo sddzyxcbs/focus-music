@@ -95,7 +95,7 @@ nav a:hover, nav a.active {
 
 /* Header right wrapper (nav + auth grouped together) */
 .header-right {
-  display: flex; align-items: center; gap: 0;
+  display: flex; align-items: center; gap: 22px;
 }
 
 /* Auth UI */
@@ -122,7 +122,7 @@ nav a:hover, nav a.active {
 .btn-login:active { transform: scale(.97); }
 .btn-login.hidden { display: none; }
 
-.user-info { display: flex; align-items: center; gap: 6px; }
+.user-info { display: flex; align-items: center; gap: 9px; }
 .user-info.hidden { display: none; }
 .user-avatar {
   width: 26px; height: 26px; border-radius: 50%;
@@ -142,6 +142,7 @@ nav a:hover, nav a.active {
 /* An inline SVG with only a viewBox defaults to 300x150 and silently blows the
    button out of the header. */
 .btn-logout svg { width: 12px; height: 12px; display: block; }
+.btn-logout { margin-left: 2px; }
 
 /* hamburger (mobile) */
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
@@ -1070,9 +1071,11 @@ footer a:hover { color: var(--accent-light); }
 /* Brand banner on the about pages */
 .brand-banner {
   display: block;
-  width: min(1200px, calc(100% - 8%));
+  /* The stacked lockup is taller than it is wide, so it gets a narrower box
+     than the horizontal banner the home page uses. */
+  width: min(720px, calc(100% - 16%));
   height: auto;
-  margin: 28px auto 8px;
+  margin: 18px auto 4px;
 }
 
 /* Brand banner at the top of the home page */
