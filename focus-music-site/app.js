@@ -577,13 +577,27 @@ window.addEventListener('beforeunload', saveResumeState);
 /* ============================================================
    FIREBASE AUTH
    ============================================================ */
+/* Email sign-ups have no photo, and the site logo is not a face. Render the
+   initial into a data-URI circle instead. */
+function initialAvatar(label) {
+  var initial = String(label || '?').trim().charAt(0).toUpperCase() || '?';
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="52" height="52">' +
+    '<rect width="52" height="52" rx="26" fill="#17324f"/>' +
+    '<text x="26" y="35" font-family="-apple-system,system-ui,sans-serif" font-size="23" ' +
+    'font-weight="600" fill="#8fc4ff" text-anchor="middle">' + initial + '</text></svg>';
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
 firebase.auth().onAuthStateChanged(user => {
   currentUid = user ? user.uid : null;
   if (user) {
     document.getElementById('btn-login').style.display = 'none';
     document.getElementById('user-info').classList.remove('hidden');
-    document.getElementById('user-avatar').src = user.photoURL || '/favicon.png';
-    document.getElementById('user-name').textContent = user.displayName || user.email || 'User';
+    // Prefer a display name, then the local part of the address — a raw
+    // "someone@example.com" is long and reads like a debug value in the header.
+    const label = user.displayName || (user.email ? user.email.split('@')[0] : 'User');
+    document.getElementById('user-avatar').src = user.photoURL || initialAvatar(label);
+    document.getElementById('user-name').textContent = label;
   } else {
     document.getElementById('btn-login').style.display = '';
     document.getElementById('user-info').classList.add('hidden');
@@ -626,6 +640,7 @@ function openAuthModal(mode) {
   modal.classList.add('open');
   document.body.style.overflow = 'hidden';
   document.getElementById('auth-error').textContent = '';
+  document.getElementById('auth-error').style.color = '';
   switchAuthTab(mode === 'signup' ? 'signup' : 'login');
 }
 
@@ -658,6 +673,7 @@ function switchAuthTab(mode) {
   document.getElementById('auth-email').value = '';
   document.getElementById('auth-password').value = '';
   document.getElementById('auth-error').textContent = '';
+  document.getElementById('auth-error').style.color = '';
 }
 
 async function handleAuthSubmit() {

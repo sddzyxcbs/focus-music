@@ -130,7 +130,7 @@ nav a:hover, nav a.active {
 }
 .user-name {
   color: var(--text-secondary); font-size: .75rem;
-  max-width: 80px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  max-width: 120px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .btn-logout {
   background: transparent; border: none;
