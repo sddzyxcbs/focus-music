@@ -722,10 +722,17 @@ footer a:hover { color: var(--accent-light); }
   backdrop-filter: blur(6px);
   z-index: 10000;
   display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none;
-  transition: opacity .3s;
+  /* opacity alone leaves the password field in the layout, which is enough for
+     Safari and iCloud Keychain to treat the page as a login form and offer
+     autofill on every load. visibility removes it from that consideration
+     without breaking the fade. */
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .3s, visibility 0s linear .3s;
 }
-.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-overlay.open {
+  opacity: 1; pointer-events: all; visibility: visible;
+  transition: opacity .3s, visibility 0s;
+}
 
 .modal-box {
   background: linear-gradient(160deg, #0d1f3c, #0a1628);

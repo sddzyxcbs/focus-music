@@ -302,7 +302,11 @@ function openModal(context) {
 
 function closeModal() {
   const modal = document.getElementById('upgrade-modal');
-  if (modal) { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('auth-password').readOnly = true;
+  }
 }
 
 /* ============================================================
@@ -651,12 +655,19 @@ function openAuthModal(mode) {
   document.body.style.overflow = 'hidden';
   document.getElementById('auth-error').textContent = '';
   document.getElementById('auth-error').style.color = '';
+  // readonly keeps password managers from offering to fill a form the visitor
+  // has not opened yet; unlock it now that they have.
+  document.getElementById('auth-password').readOnly = false;
   switchAuthTab(mode === 'signup' ? 'signup' : 'login');
 }
 
 function closeAuthModal() {
   const modal = document.getElementById('auth-modal');
-  if (modal) { modal.classList.remove('open'); document.body.style.overflow = ''; }
+  if (modal) {
+    modal.classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('auth-password').readOnly = true;
+  }
 }
 
 function switchAuthTab(mode) {

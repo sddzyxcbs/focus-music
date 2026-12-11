@@ -2767,14 +2767,14 @@
     <div class="auth-divider"><span>or</span></div>
 
     <!-- Email / Password Form -->
-    <form id="auth-form" onsubmit="event.preventDefault(); handleAuthSubmit();">
+    <form id="auth-form" autocomplete="off" onsubmit="event.preventDefault(); handleAuthSubmit();">
       <div class="auth-field">
         <label for="auth-email">Email</label>
         <input type="email" id="auth-email" required placeholder="you@example.com" autocomplete="email" />
       </div>
       <div class="auth-field">
         <label for="auth-password">Password</label>
-        <input type="password" id="auth-password" required placeholder="At least 6 characters" autocomplete="current-password" />
+        <input type="password" id="auth-password" required readonly placeholder="At least 6 characters" autocomplete="current-password" />
       </div>
       <button type="submit" id="auth-submit-btn" class="modal-btn-primary" style="width:100%;">Sign In</button>
     </form>
