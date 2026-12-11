@@ -657,8 +657,8 @@ nav a:hover, nav a.active {
   border-bottom: 1px solid var(--border);
 }
 .about-section p { color: var(--text-secondary); font-size: .9rem; line-height: 1.8; margin-bottom: 10px; }
-.about-team { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
-.team-card {
+.about-person { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 10px; }
+.person-card {
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -666,7 +666,7 @@ nav a:hover, nav a.active {
   flex: 1 1 180px;
   text-align: center;
 }
-.team-avatar {
+.person-avatar {
   width: 46px; height: 46px; border-radius: 13px;
   /* auto margins: the card centres its text, but a fixed-width block would
      otherwise stay pinned to the left edge. */
@@ -676,9 +676,9 @@ nav a:hover, nav a.active {
   background: rgba(30,143,255,.10);
   box-shadow: inset 0 0 0 1px rgba(30,143,255,.18);
 }
-.team-avatar svg { width: 22px; height: 22px; }
-.team-name { font-weight: 600; font-size: .9rem; }
-.team-role { color: var(--text-muted); font-size: .78rem; margin-top: 2px; }
+.person-avatar svg { width: 22px; height: 22px; }
+.person-name { font-weight: 600; font-size: .9rem; }
+.person-role { color: var(--text-muted); font-size: .78rem; margin-top: 2px; }
 
 /* ---------- Footer ---------- */
 footer {
