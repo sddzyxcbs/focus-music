@@ -618,11 +618,21 @@ firebase.auth().onAuthStateChanged(user => {
 });
 
 async function signInWithGoogle() {
+  const errorEl = document.getElementById('auth-error');
+  errorEl.textContent = '';
+  errorEl.style.color = '';
   try {
     const prov = new firebase.auth.GoogleAuthProvider();
     await firebase.auth().signInWithPopup(prov);
     closeAuthModal();
-  } catch(e) { console.error(e); alert('Login failed: ' + e.message); }
+  } catch (e) {
+    console.error(e);
+    // Closing the consent window is a decision, not a failure — stay quiet.
+    if (e.code === 'auth/popup-closed-by-user' ||
+        e.code === 'auth/cancelled-popup-request') return;
+    errorEl.textContent = friendlyAuthError(e.code) ||
+      'Could not sign in with Google. Please try again.';
+  }
 }
 
 async function signOutUser() {
@@ -724,6 +734,11 @@ function friendlyAuthError(code) {
     'auth/weak-password': 'Password is too weak. Use at least 6 characters.',
     'auth/too-many-requests': 'Too many attempts. Please try again later.',
     'auth/invalid-credential': 'Invalid email or password.',
+    'auth/popup-blocked': 'Your browser blocked the Google sign-in window. Allow pop-ups and try again.',
+    'auth/unauthorized-domain': 'Sign-in is not enabled for this address yet.',
+    'auth/operation-not-allowed': 'This sign-in method is not enabled.',
+    'auth/network-request-failed': 'Network problem. Check your connection and try again.',
+    'auth/missing-password': 'Please enter your password.',
   };
   return map[code];
 }
