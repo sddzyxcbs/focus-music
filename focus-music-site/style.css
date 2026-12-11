@@ -130,6 +130,9 @@ nav a:hover, nav a.active {
   transition: color .2s, background .2s;
 }
 .btn-logout:hover { color: var(--text-secondary); background: rgba(255,255,255,.1); }
+/* An inline SVG with only a viewBox defaults to 300x150 and silently blows the
+   button out of the header. */
+.btn-logout svg { width: 12px; height: 12px; display: block; }
 
 /* hamburger (mobile) */
 .nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
@@ -655,7 +658,10 @@ nav a:hover, nav a.active {
   text-align: center;
 }
 .team-avatar {
-  width: 46px; height: 46px; margin-bottom: 10px; border-radius: 13px;
+  width: 46px; height: 46px; border-radius: 13px;
+  /* auto margins: the card centres its text, but a fixed-width block would
+     otherwise stay pinned to the left edge. */
+  margin: 0 auto 10px;
   display: grid; place-items: center;
   color: var(--accent-light);
   background: rgba(30,143,255,.10);
@@ -724,7 +730,8 @@ footer a:hover { color: var(--accent-light); }
 }
 .modal-overlay.open .modal-box { transform: translateY(0); }
 
-.modal-icon { font-size: 2.8rem; margin-bottom: 12px; }
+.modal-icon { font-size: 2.8rem; margin-bottom: 12px; color: var(--accent-light); }
+.modal-icon svg { width: 46px; height: 46px; display: inline-block; }
 .modal-box h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--text-primary); }
 .modal-box p { color: var(--text-secondary); font-size: .9rem; margin-bottom: 22px; line-height: 1.6; }
 
@@ -1070,4 +1077,13 @@ footer a:hover { color: var(--accent-light); }
 }
 @media (max-width: 640px) {
   .hero-banner { width: calc(100% - 6%); border-radius: 12px; margin-top: 14px; }
+}
+
+/* Inline icon inside running text (contact email). Any inline SVG without
+   explicit dimensions falls back to 300x150, so size it here as well. */
+.inline-icon {
+  width: 15px; height: 15px;
+  vertical-align: -2px;
+  margin-right: 6px;
+  color: var(--text-secondary);
 }
