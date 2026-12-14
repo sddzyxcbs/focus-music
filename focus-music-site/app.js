@@ -625,6 +625,12 @@ firebase.auth().onAuthStateChanged(user => {
   const memberInfo = document.getElementById('quota-member');
   if (guestInfo) guestInfo.hidden = !!user;
   if (memberInfo) memberInfo.hidden = !user;
+
+  if (user && postAuthRedirect) {
+    const target = postAuthRedirect;
+    postAuthRedirect = null;
+    window.location.href = target;
+  }
 });
 
 async function signInWithGoogle() {
@@ -653,6 +659,9 @@ async function signOutUser() {
    AUTH MODAL
    ============================================================ */
 let authMode = 'login'; // 'login' or 'signup'
+// Set when a use-case page sends a visitor here to sign up; they go back
+// to the page they were listening on once the account exists.
+let postAuthRedirect = null;
 
 function openAuthModal(mode) {
   const modal = document.getElementById('auth-modal');
@@ -823,6 +832,11 @@ window.addEventListener('DOMContentLoaded', () => {
   const mode = entryParams.get('join') === '1' ? 'signup'
              : entryParams.get('signin') === '1' ? 'login'
              : null;
+  const next = entryParams.get('next');
+  // Same-origin path only: a leading slash, no scheme, no protocol-relative //.
+  if (next && next.charAt(0) === '/' && next.charAt(1) !== '/' && next.indexOf('://') === -1) {
+    postAuthRedirect = next;
+  }
   if (mode) {
     openAuthModal(mode);
     window.history.replaceState({}, document.title, window.location.pathname);
