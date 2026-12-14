@@ -447,12 +447,31 @@
     if (k >= 0 && rows[k]) rows[k].classList.toggle('is-paused', !playing);
   }
 
+  /* Safari rejects play() that races a source change with AbortError, and the
+     track then sits there silently. Wait for the media to be ready first. */
+  function startWhenReady() {
+    // play() has to be called first: the element uses preload="none", so
+    // nothing loads until playback is requested and canplay never fires.
+    var attempt = audio.play();
+    if (!attempt || !attempt.catch) return;
+    attempt.catch(function () {
+      // Safari can reject a play() that races a source change. Retry once the
+      // media is actually ready.
+      var retry = function () {
+        audio.removeEventListener('canplay', retry);
+        audio.play().catch(function () {});
+      };
+      if (audio.readyState >= 2) retry();
+      else audio.addEventListener('canplay', retry);
+    });
+  }
+
   function cue(time, autoplay) {
     audio.addEventListener('loadedmetadata', function once() {
       audio.removeEventListener('loadedmetadata', once);
       if (time) { try { audio.currentTime = time; } catch (e) {} }
     });
-    if (autoplay) audio.play().catch(function () { /* autoplay blocked */ });
+    if (autoplay) startWhenReady();
   }
 
   function load(k, autoplay) {
@@ -466,7 +485,7 @@
     bar.style.width = '0%';
     slider.value = 0;
     markRow(k, autoplay);
-    if (autoplay) audio.play().catch(function () {});
+    if (autoplay) startWhenReady();
   }
 
   /* A track handed over from another page may not be in this page's list. */
@@ -541,6 +560,18 @@
     curEl.textContent = fmt(audio.currentTime);
     totEl.textContent = fmt(d);
   });
+  /* A track that fails to load used to stop playback dead. Skip it instead,
+     with a guard so a dead network cannot spin through the whole list. */
+  var lastSkip = 0;
+  audio.addEventListener('error', function () {
+    if (!audio.src) return;
+    if (Date.now() - lastSkip < 4000) return;
+    lastSkip = Date.now();
+    if (!order.length) rebuildOrder();
+    var pos = order.indexOf(index);
+    if (pos >= 0 && pos < order.length - 1) step(1);
+  });
+
   audio.addEventListener('ended', function () {
     if (loop === 2) { audio.currentTime = 0; audio.play(); return; }
     if (!order.length) rebuildOrder();
