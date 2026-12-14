@@ -86,7 +86,7 @@ const SONGS = [
   { id:40, title:"Cognitive Decoupling",         artist:"FocusFlow",  duration:270,  genre:"Ambient",  cover:["#2a1a3e","#4a3a6e"], src:"https://cdn.focusflowmusic.top/40 - Cognitive Decoupling.mp3" },
   { id:41, title:"Cryogenic Sleep",             artist:"FocusFlow",  duration:228,  genre:"Ambient",  cover:["#1a2a4e","#3a4a7e"], src:"https://cdn.focusflowmusic.top/41 - Cryogenic Sleep.mp3" },
   { id:42, title:"Crystalline Anisotropy",      artist:"FocusFlow",  duration:204,  genre:"Ambient",  cover:["#1a3a5e","#3a6a8e"], src:"https://cdn.focusflowmusic.top/42 - Crystalline Anisotropy.mp3" },
-  { id:43, title:"Crystalline Lattice",          artist:"FocusFlow",  duration:263,  genre:"Ambient",  cover:["#2a3a5e","#4a6a8e"], src:"https://cdn.focusflowmusic.top/43 - Crystalline Lattice.mp3" },
+  { id:43, title:"Quench Hardening",            artist:"FocusFlow",  duration:263,  genre:"Ambient",  cover:["#2a3a5e","#4a6a8e"], src:"https://cdn.focusflowmusic.top/43 - Quench Hardening.mp3" },
   { id:44, title:"Cybernetic Atrophy",          artist:"FocusFlow",  duration:479,  genre:"Ambient",  cover:["#1a1a2e","#3a3a5e"], src:"https://cdn.focusflowmusic.top/44 - Cybernetic Atrophy.mp3" },
   { id:45, title:"Enthalpy Null",               artist:"FocusFlow",  duration:234,  genre:"Ambient",  cover:["#2a2a3e","#5a5a7e"], src:"https://cdn.focusflowmusic.top/45 - Enthalpy Null.mp3" },
   { id:46, title:"Entropy Suppression",         artist:"FocusFlow",  duration:234,  genre:"Ambient",  cover:["#1a2a3a","#3a4a6a"], src:"https://cdn.focusflowmusic.top/46 - Entropy Suppression.mp3" },
